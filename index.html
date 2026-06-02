@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTech - Futuro Interativo</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* CONFIGURAÇÕES GERAIS E VARIÁVEIS (MODO CLARO POR PADRÃO) */
+        :root {
+            --bg-principal: #f9f9f9;
+            --bg-card: #ffffff;
+            --texto: #333333;
+            --verde-principal: #2d6a4f;
+            --verde-claro: #52b788;
+            --escuro: #1b4332;
+            --claro: #ffffff;
+        }
+
+        /* VARIÁVEIS PARA O MODO ESCURO */
+        [data-theme="dark"] {
+            --bg-principal: #121212;
+            --bg-card: #1e1e1e;
+            --texto: #e0e0e0;
+            --verde-principal: #52b788;
+            --escuro: #0b1f16;
+            --claro: #121212;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* HEADER & BOTÃO DARK MODE */
+        header {
+            background-color: var(--escuro);
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 span {
+            color: var(--verde-claro);
+        }
+
+        .controles {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-theme {
+            background: var(--verde-claro);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--escuro);
+        }
+
+        /* HERO BANNER */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h2 { font-size: 38px; margin-bottom: 10px; }
+
+        /* SEÇÕES DO SITE */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h3 {
+            color: var(--verde-principal);
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* INTERAÇÃO 1: GRÁFICO */
+        .grafico-box {
+            background-color: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        /* INTERAÇÃO 2: QUIZ */
+        .quiz-box {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .opcoes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-opcao {
+            background-color: var(--bg-principal);
+            color: var(--texto);
+            border: 2px solid var(--verde-claro);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .btn-opcao:hover {
+            background-color: var(--verde-claro);
+            color: white;
+        }
+
+        #resultado-quiz {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--escuro);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .opcoes-grid { grid-template-columns: 1fr; }
+            header { padding: 15px; flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Agro<span>Tech</span></h1>
+        <div class="controles">
+            <button class="btn-theme" onclick="alternarTema()">🌓 Mudar Tema</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Produtividade com Consciência</h2>
+        <p>Explore os dados reais e teste seus conhecimentos sobre o futuro da nossa agricultura.</p>
+    </section>
+
+    <main class="container">
+        
+        <section class="grafico-box">
+            <h3>📈 Produção vs Impacto Ambiental</h3>
+            <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Dados demonstrativos de como a tecnologia permite produzir mais destruindo menos.</p>
+            <div style="position: relative; height:300px; width:100%">
+                <canvas id="meuGrafico"></canvas>
+            </div>
+        </section>
+
+        <section class="quiz-box">
+            <h3>🌱 Desafio AgroSustentável</h3>
+            <p id="pergunta">Qual dessas tecnologias é usada no campo para evitar o desperdício severo de água?</p>
+            
+            <div class="opcoes-grid">
+                <button class="btn-opcao" onclick="verificarResposta(false)">Uso massivo de tratores</button>
+                <button class="btn-opcao" onclick="verificarResposta(true)">Irrigação inteligente por gotejamento</button>
+                <button class="btn-opcao" onclick="verificarResposta(false)">Desmatamento controlado</button>
+                <button class="btn-opcao" onclick="verificarResposta(false)">Fertilizantes sintéticos comuns</button>
+            </div>
+
+            <div id="resultado-quiz"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AgroTech Interativo - GitHub Pages.</p>
+    </footer>
+
+    <script>
+        // 1. CÓDIGO DO MOTO ESCURO/CLARO
+        function alternarTema() {
+            const html = document.documentElement;
+            const temaAtual = html.getAttribute('data-theme');
+            
+            if (temaAtual === 'dark') {
+                html.removeAttribute('data-theme');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // 2. CÓDIGO DO GRÁFICO INTERATIVO
+        const ctx = document.getElementById('meuGrafico').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
+                datasets: [{
+                    label: 'Produção de Alimentos (Toneladas)',
+                    data: [50, 62, 75, 88, 95, 110],
+                    borderColor: '#2d6a4f',
+                    backgroundColor: 'rgba(45, 106, 79, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.3
+                }, {
+                    label: 'Desperdício de Recursos/Água (%)',
+                    data: [80, 70, 55, 40, 30, 15],
+                    borderColor: '#b07d62',
+                    backgroundColor: 'rgba(176, 125, 98, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        // 3. CÓDIGO DO QUIZ
+        function verificarResposta(correto) {
+            const resultado = document.getElementById('resultado-quiz');
+            if (correto) {
+                resultado.innerHTML = "🎉 Resposta Correta! O gotejamento leva a água direto à raiz, economizando até 90% de água.";
+                resultado.style.color = "#52b788";
+            } else {
+                resultado.innerHTML = "❌ Tente novamente! Essa prática não ajuda a economizar água de forma inteligente.";
+                resultado.style.color = "#b07d62";
+            }
+        }
+    </script>
+</body>
+</html>

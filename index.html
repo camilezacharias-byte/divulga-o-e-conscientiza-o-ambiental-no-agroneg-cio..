@@ -3,49 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroTech - Futuro Interativo</title>
+    <title>AgroSphere | Inteligência e Sustentabilidade</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* CONFIGURAÇÕES GERAIS E VARIÁVEIS (MODO CLARO POR PADRÃO) */
         :root {
-            --bg-principal: #f9f9f9;
+            --bg-principal: #f4f7f6;
             --bg-card: #ffffff;
-            --texto: #333333;
-            --verde-principal: #2d6a4f;
-            --verde-claro: #52b788;
-            --escuro: #1b4332;
-            --claro: #ffffff;
+            --texto-p: #2d3748;
+            --texto-s: #718096;
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --accent: #52b788;
+            --danger: #e53e3e;
+            --border: #e2e8f0;
         }
 
-        /* VARIÁVEIS PARA O MODO ESCURO */
         [data-theme="dark"] {
-            --bg-principal: #121212;
-            --bg-card: #1e1e1e;
-            --texto: #e0e0e0;
-            --verde-principal: #52b788;
-            --escuro: #0b1f16;
-            --claro: #121212;
+            --bg-principal: #0f172a;
+            --bg-card: #1e293b;
+            --texto-p: #f1f5f9;
+            --texto-s: #94a3b8;
+            --primary: #52b788;
+            --primary-light: #74c69d;
+            --border: #334155;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            transition: background-color 0.3s, color 0.3s;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         body {
             background-color: var(--bg-principal);
-            color: var(--texto);
+            color: var(--texto-p);
             line-height: 1.6;
         }
 
-        /* HEADER & BOTÃO DARK MODE */
+        /* NAVBAR */
         header {
-            background-color: var(--escuro);
-            color: white;
-            padding: 20px 50px;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -54,216 +54,325 @@
             z-index: 1000;
         }
 
-        header h1 span {
-            color: var(--verde-claro);
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
         }
 
-        .controles {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
+        .logo span { color: var(--accent); }
 
         .btn-theme {
-            background: var(--verde-claro);
-            border: none;
-            padding: 8px 15px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: bold;
-            color: var(--escuro);
-        }
-
-        /* HERO BANNER */
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
-            height: 50vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            padding: 20px;
-        }
-
-        .hero h2 { font-size: 38px; margin-bottom: 10px; }
-
-        /* SEÇÕES DO SITE */
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        h3 {
-            color: var(--verde-principal);
-            font-size: 28px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        /* INTERAÇÃO 1: GRÁFICO */
-        .grafico-box {
-            background-color: var(--bg-card);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            margin-bottom: 40px;
-        }
-
-        /* INTERAÇÃO 2: QUIZ */
-        .quiz-box {
-            background-color: var(--bg-card);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        .opcoes-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .btn-opcao {
-            background-color: var(--bg-principal);
-            color: var(--texto);
-            border: 2px solid var(--verde-claro);
-            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--texto-p);
+            padding: 8px 16px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 16px;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 14px;
         }
 
-        .btn-opcao:hover {
-            background-color: var(--verde-claro);
+        .btn-theme:hover { background-color: var(--bg-principal); }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #1b4332 0%, #081c15 100%);
             color: white;
+            padding: 60px 20px;
+            text-align: center;
         }
 
-        #resultado-quiz {
-            margin-top: 20px;
-            font-weight: bold;
-            font-size: 18px;
+        .hero h2 { font-size: 36px; font-weight: 800; margin-bottom: 12px; letter-spacing: -1px; }
+        .hero p { color: #b7e4c7; max-width: 600px; margin: 0 auto; font-size: 16px; }
+
+        /* MAIN DASHBOARD */
+        .dashboard {
+            max-width: 1200px;
+            margin: -40px auto 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card-title { font-size: 20px; font-weight: 700; color: var(--primary); }
+
+        /* CONTROLES DO GRÁFICO */
+        .filter-group { display: flex; gap: 8px; }
+        .btn-filter {
+            background-color: var(--bg-principal);
+            border: 1px solid var(--border);
+            color: var(--texto-s);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .btn-filter.active {
+            background-color: var(--primary-light);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        /* QUIZ DINÂMICO */
+        .quiz-container { text-align: center; max-width: 700px; margin: 0 auto; }
+        .quiz-progress {
+            font-size: 14px;
+            color: var(--texto-s);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .question-text { font-size: 22px; font-weight: 700; margin-bottom: 25px; }
+        
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-item {
+            background-color: var(--bg-principal);
+            border: 1px solid var(--border);
+            color: var(--texto-p);
+            padding: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-light);
+            background-color: rgba(82, 183, 136, 0.05);
+        }
+
+        .btn-next {
+            background-color: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            display: none;
+            margin: 0 auto;
         }
 
         /* FOOTER */
         footer {
-            background-color: var(--escuro);
-            color: white;
             text-align: center;
-            padding: 20px;
-            margin-top: 40px;
+            padding: 40px 20px;
+            color: var(--texto-s);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+            background-color: var(--bg-card);
         }
 
         @media (max-width: 768px) {
-            .opcoes-grid { grid-template-columns: 1fr; }
-            header { padding: 15px; flex-direction: column; gap: 10px; }
+            header { padding: 15px 20px; }
+            .card-header { flex-direction: column; align-items: flex-start; }
+            .filter-group { width: 100%; overflow-x: auto; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Agro<span>Tech</span></h1>
-        <div class="controles">
-            <button class="btn-theme" onclick="alternarTema()">🌓 Mudar Tema</button>
-        </div>
+        <div class="logo">Agro<span>Sphere</span></div>
+        <button class="btn-theme" onclick="toggleTheme()">🌓 Alternar Aparência</button>
     </header>
 
     <section class="hero">
-        <h2>Produtividade com Consciência</h2>
-        <p>Explore os dados reais e teste seus conhecimentos sobre o futuro da nossa agricultura.</p>
+        <h2>Intelligence Platform</h2>
+        <p>Monitore métricas de impacto e participe da simulação de decisões em nossa central de simulação técnica.</p>
     </section>
 
-    <main class="container">
+    <main class="dashboard">
         
-        <section class="grafico-box">
-            <h3>📈 Produção vs Impacto Ambiental</h3>
-            <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Dados demonstrativos de como a tecnologia permite produzir mais destruindo menos.</p>
-            <div style="position: relative; height:300px; width:100%">
-                <canvas id="meuGrafico"></canvas>
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title">📈 Indicadores de Produtividade & Impacto</div>
+                <div class="filter-group">
+                    <button class="btn-filter active" onclick="updateChartData('geral', this)">Visão Geral</button>
+                    <button class="btn-filter" onclick="updateChartData('agua', this)">Eficiência Hídrica</button>
+                    <button class="btn-filter" onclick="updateChartData('carbono', this)">Pegada de Carbono</button>
+                </div>
+            </div>
+            <div style="position: relative; height:350px; width:100%">
+                <canvas id="analyticsChart"></canvas>
             </div>
         </section>
 
-        <section class="quiz-box">
-            <h3>🌱 Desafio AgroSustentável</h3>
-            <p id="pergunta">Qual dessas tecnologias é usada no campo para evitar o desperdício severo de água?</p>
-            
-            <div class="opcoes-grid">
-                <button class="btn-opcao" onclick="verificarResposta(false)">Uso massivo de tratores</button>
-                <button class="btn-opcao" onclick="verificarResposta(true)">Irrigação inteligente por gotejamento</button>
-                <button class="btn-opcao" onclick="verificarResposta(false)">Desmatamento controlado</button>
-                <button class="btn-opcao" onclick="verificarResposta(false)">Fertilizantes sintéticos comuns</button>
-            </div>
+        <section class="card">
+            <div class="quiz-container" id="quiz-wrapper">
+                <div class="quiz-progress" id="progress">Desafio: Pergunta 1 de 3</div>
+                <div class="question-text" id="question">Carregando questionário...</div>
+                
+                <div class="options-list" id="options-container">
+                    </div>
 
-            <div id="resultado-quiz"></div>
+                <button class="btn-next" id="next-btn" onclick="nextQuestion()">Próxima Etapa</button>
+            </div>
         </section>
 
     </main>
 
     <footer>
-        <p>&copy; 2026 AgroTech Interativo - GitHub Pages.</p>
+        <p>&copy; 2026 AgroSphere Technology Framework. Todos os direitos reservados.</p>
     </footer>
 
     <script>
-        // 1. CÓDIGO DO MOTO ESCURO/CLARO
-        function alternarTema() {
+        // CONTROLE DO TEMA (DARK MODE)
+        function toggleTheme() {
             const html = document.documentElement;
-            const temaAtual = html.getAttribute('data-theme');
-            
-            if (temaAtual === 'dark') {
-                html.removeAttribute('data-theme');
-            } else {
-                html.setAttribute('data-theme', 'dark');
-            }
+            html.getAttribute('data-theme') === 'dark' ? html.removeAttribute('data-theme') : html.setAttribute('data-theme', 'dark');
         }
 
-        // 2. CÓDIGO DO GRÁFICO INTERATIVO
-        const ctx = document.getElementById('meuGrafico').getContext('2d');
-        new Chart(ctx, {
-            type: 'line',
-            data: {
+        // CONTROLADOR DE DADOS DO GRÁFICO (DATASETS PROFISSIONAIS)
+        const chartDataSets = {
+            geral: {
                 labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
-                datasets: [{
-                    label: 'Produção de Alimentos (Toneladas)',
-                    data: [50, 62, 75, 88, 95, 110],
-                    borderColor: '#2d6a4f',
-                    backgroundColor: 'rgba(45, 106, 79, 0.1)',
-                    borderWidth: 3,
-                    tension: 0.3
-                }, {
-                    label: 'Desperdício de Recursos/Água (%)',
-                    data: [80, 70, 55, 40, 30, 15],
-                    borderColor: '#b07d62',
-                    backgroundColor: 'rgba(176, 125, 98, 0.1)',
-                    borderWidth: 3,
-                    tension: 0.3
-                }]
+                datasets: [
+                    { label: 'Rendimento Agrícola (Sacas/Ha)', data: [45, 52, 58, 68, 74, 85], borderColor: '#2d6a4f', tension: 0.2, fill: false },
+                    { label: 'Uso de Insumos Químicos (%)', data: [90, 82, 70, 58, 48, 35], borderColor: '#b07d62', tension: 0.2, fill: false }
+                ]
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: { beginAtZero: true }
-                }
+            agua: {
+                labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
+                datasets: [
+                    { label: 'Captação de Água Bruta (Litros/kg)', data: [120, 105, 88, 65, 45, 22], borderColor: '#3a86c8', tension: 0.2, fill: false }
+                ]
+            },
+            carbono: {
+                labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
+                datasets: [
+                    { label: 'Emissão de CO2 Equivalente', data: [14, 13, 11, 8, 5, 2], borderColor: '#e53e3e', tension: 0.2, fill: false }
+                ]
             }
+        };
+
+        const ctx = document.getElementById('analyticsChart').getContext('2d');
+        let currentChart = new Chart(ctx, {
+            type: 'line',
+            data: chartDataSets.geral,
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { family: 'Inter' } } } } }
         });
 
-        // 3. CÓDIGO DO QUIZ
-        function verificarResposta(correto) {
-            const resultado = document.getElementById('resultado-quiz');
-            if (correto) {
-                resultado.innerHTML = "🎉 Resposta Correta! O gotejamento leva a água direto à raiz, economizando até 90% de água.";
-                resultado.style.color = "#52b788";
+        function updateChartData(type, button) {
+            document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            currentChart.data = chartDataSets[type];
+            currentChart.update();
+        }
+
+        // SISTEMA DO BANCO DE DADOS DO QUIZ
+        const quizData = [
+            {
+                question: "Qual técnica mitiga a erosão e armazena carbono diretamente no solo o ano todo?",
+                options: ["Aragem profunda convencional", "Plantio Direto sobre palhada", "Monocultura contínua", "Queimada controlada sazonal"],
+                correct: 1,
+                explain: "O Plantio Direto não revolve o solo e mantém os restos vegetais protegendo a terra."
+            },
+            {
+                question: "Como os sensores de Internet das Coisas (IoT) atuam na eficiência hídrica?",
+                options: ["Aumentando o volume total de água aspergida", "Calculando a evapotranspiração e umidade exata do solo", "Substituindo a necessidade de chuvas", "Modificando geneticamente as plantas"],
+                correct: 1,
+                explain: "Sensores medem a real umidade do solo, evitando regar áreas que já estão úmidas."
+            },
+            {
+                question: "O que caracteriza o modelo de Integração Lavoura-Pecuária-Floresta (ILPF)?",
+                options: ["Separação física rígida entre as atividades", "Uso intensivo de defensivos sintéticos", "Consorciação de culturas no mesmo espaço otimizando recursos", "Foco exclusivo na exportação de madeira maciça"],
+                correct: 2,
+                explain: "A ILPF combina árvore, gado e grãos otimizando o solo e reduzindo gases estufa."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            const container = document.getElementById('options-container');
+            const nextBtn = document.getElementById('next-btn');
+            const qData = quizData[currentQuestionIndex];
+            
+            nextBtn.style.display = "none";
+            container.innerHTML = "";
+            document.getElementById('progress').innerText = `Desafio: Pergunta ${currentQuestionIndex + 1} de ${quizData.length}`;
+            document.getElementById('question').innerText = qData.question;
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-item';
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(idx, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex, clickedBtn) {
+            const qData = quizData[currentQuestionIndex];
+            const allOptions = document.querySelectorAll('.option-item');
+            
+            allOptions.forEach(btn => btn.disabled = true); // Bloqueia novos cliques
+            
+            if (selectedIndex === qData.correct) {
+                clickedBtn.style.borderColor = "var(--accent)";
+                clickedBtn.style.backgroundColor = "rgba(82, 183, 136, 0.2)";
+                score++;
             } else {
-                resultado.innerHTML = "❌ Tente novamente! Essa prática não ajuda a economizar água de forma inteligente.";
-                resultado.style.color = "#b07d62";
+                clickedBtn.style.borderColor = "var(--danger)";
+                clickedBtn.style.backgroundColor = "rgba(229, 62, 62, 0.1)";
+                allOptions[qData.correct].style.borderColor = "var(--accent)";
+            }
+            
+            document.getElementById('next-btn').style.display = "block";
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuiz();
+            } else {
+                showResults();
             }
         }
+
+        function showResults() {
+            const wrapper = document.getElementById('quiz-wrapper');
+            wrapper.innerHTML = `
+                <div style='padding: 20px;'>
+                    <h3 style='font-size: 26px; margin-bottom: 15px;'>Desafio Concluído!</h3>
+                    <p style='font-size: 18px; margin-bottom: 20px; color: var(--texto-s);'>Você acertou <strong>${score}</strong> de <strong>${quizData.length}</strong> cenários propostos.</p>
+                    <button class='btn-filter active' style='padding: 10px 20px; font-size:15px;' onclick='location.reload()'>Reiniciar Desafio</button>
+                </div>
+            `;
+        }
+
+        // Inicialização
+        loadQuiz();
     </script>
 </body>
 </html>
